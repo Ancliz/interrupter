@@ -1,0 +1,12 @@
+[Unit]
+Description=Echo-cancelled microphone for the interrupter
+BindsTo=pipewire.service
+After=pipewire.service wireplumber.service
+
+[Service]
+ExecStart=/usr/bin/pipewire -c @HERE@/echo-cancel.conf
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=pipewire.service

@@ -1,0 +1,14 @@
+[Unit]
+Description=Stops the voice satellite's reply when you talk over it
+Wants=interrupter-mic.service
+After=interrupter-mic.service
+
+[Service]
+EnvironmentFile=-%h/.config/interrupter/env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=@HERE@/.venv/bin/python @HERE@/interrupter.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

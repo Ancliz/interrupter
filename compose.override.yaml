@@ -1,0 +1,8 @@
+# For linux-voice-assistant's docker-compose.yml: gives it lva/sitecustomize.py, so talking over a reply
+# loses no words. install.sh --lva puts it beside that file, where Docker Compose picks it up by itself
+services:
+  linux-voice-assistant:
+    environment:
+      PYTHONPATH: /app/interrupter
+    volumes:
+      - "@HERE@/lva:/app/interrupter:ro"
